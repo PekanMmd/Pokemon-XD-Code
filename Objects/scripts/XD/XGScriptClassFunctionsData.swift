@@ -722,8 +722,11 @@ var ScriptClassFunctions : [Int : [(name: String, index: Int, parameterCount: In
 	//MARK: - TV
 	51 : [
 		
-		("controlTV", 17, 1, [.objectName("TV")], .integer, ""),
-		("controlTVEvent", 17, 1, [.objectName("TV"), .integer], .integer, ""),
+		// From the game's TV handler (AppScript::cmpTv), which accepts only
+		// these two: 16 reads one integer argument that controlTV ignores;
+		// both return 1
+		("controlTV", 16, 2, [.objectName("TV"), .integer], .integer, ""),
+		("controlTVScreen", 17, 1, [.objectName("TV")], .integer, ""),
 	],
 	
 //MARK: - Day Care
