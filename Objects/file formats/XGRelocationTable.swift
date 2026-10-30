@@ -143,6 +143,9 @@ class XGPocket: XGRelocationTable {
 		setValueAtPointer(symbol: .numberOfMartItems, newValue: itemsList.count)
 		let itemsOffset = getPointer(symbol: .MartItems)
 		itemsList.forEachIndexed { index, item in
+			// Both games' marts store the item id that itemDataBiosGetPtr (XD) /
+			// zz_801440A0 (Colo) maps through ValidItems, and .index strips the
+			// key-item shift on read, so the id has to be put back on save.
 			data.replace2BytesAtOffset(itemsOffset + (index * 2), withBytes: item.scriptIndex)
 		}
 		

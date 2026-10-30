@@ -17,16 +17,9 @@ var kFirstItemOffset: Int {
 	case .OtherGame: return 0
 	}
 }	// in start.dol for colosseum
-var kFirstValidItemOffset: Int {
-	switch region {
-	case .US: return 0x30de58
-	case .JP: return 0x2fabf8
-	case .EU: return 0x35af10
-	case .OtherGame: return 0
-	}
-}	// in start.dol for colosseum
-
-// A second valid item table
+// The id -> item-record-row table (ValidItems). 0x30DE58 on US, which an
+// earlier version of this file also called a valid-item list, is a character
+// code -> glyph index map read by zz_8009D510 and is not item data at all.
 var kFirstValidItem2Offset: Int {
 	switch region {
 	case .US: return 0x3651e8

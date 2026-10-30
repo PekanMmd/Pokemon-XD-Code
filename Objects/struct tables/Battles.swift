@@ -41,18 +41,53 @@ let battleLayoutsStruct = GoDStruct(name: "Battle Layout", format: [
 let battleLayoutsTable = CommonStructTable(index: .BattleLayouts, properties: battleLayoutsStruct)
 #endif
 
-let battlefieldsStruct = GoDStruct(name: "Battlefield", format: [
-	.byte(name: "Unknown 1", description: "", type: .uintHex),
-	.short(name: "Unknown 2", description: "", type: .uintHex),
-	.word(name: "Name ID", description: "", type: .msgID(file: .common_rel)),
-	.word(name: "Unknown 4", description: "", type: .uintHex),
-	.word(name: "Unknown 5", description: "", type: .uintHex),
-	.word(name: "Unknown 6", description: "", type: .uintHex),
-	.short(name: "Unknown 7", description: "", type: .uintHex),
-	.short(name: "Unknown 8", description: "", type: .uintHex)
-])
+// fight_floor_data. Both games' PAL discs carry one intro WZX id per language,
+// which widens the record from 0x18 to 0x28 - XD keeps them where the single id
+// was, Colosseum moves them past the rest of the record. Measured on the retail
+// common.rel of all four discs: with these layouts every other column lands on
+// the offset its US counterpart holds, for all 66 (XD) / 50 (Colo) rows.
+private let battlefieldHeadProperties: [GoDStructProperties] = [
+	.byte(name: "Terrain", description: "A row of the terrain table in the dol", type: .uintHex),
+	.short(name: "Room ID", description: "", type: .roomID),
+	.word(name: "Name ID", description: "", type: .msgID(file: .common_rel))
+]
 
-let battlefieldsTable = CommonStructTable(index: .BattleFields, properties: battlefieldsStruct)
+private let battlefieldTailProperties: [GoDStructProperties] = [
+	.word(name: "BGM ID", description: "", type: .uintHex),
+	.word(name: "Environment Sound ID", description: "", type: .uintHex),
+	.array(name: "Battle Side IDs", description: "Rows of the battle side data table", property:
+		.short(name: "Battle Side ID", description: "", type: .uint), count: 2)
+]
+
+private let battlefieldIntroWZXSingle: [GoDStructProperties] = [
+	.word(name: "Intro WZX ID", description: "", type: .uintHex)
+]
+
+private let battlefieldIntroWZXPerLanguage: [GoDStructProperties] = [
+	.word(name: "Intro WZX ID", description: "English", type: .uintHex),
+	.word(name: "Intro WZX ID German", description: "", type: .uintHex),
+	.word(name: "Intro WZX ID French", description: "", type: .uintHex),
+	.word(name: "Intro WZX ID Italian", description: "", type: .uintHex),
+	.word(name: "Intro WZX ID Spanish", description: "", type: .uintHex)
+]
+
+var battlefieldsStruct: GoDStruct {
+	guard region == .EU else {
+		return GoDStruct(name: "Battlefield", format:
+			battlefieldHeadProperties + battlefieldIntroWZXSingle + battlefieldTailProperties)
+	}
+	#if GAME_XD
+	return GoDStruct(name: "Battlefield", format:
+		battlefieldHeadProperties + battlefieldIntroWZXPerLanguage + battlefieldTailProperties)
+	#else
+	return GoDStruct(name: "Battlefield", format:
+		battlefieldHeadProperties + battlefieldTailProperties + battlefieldIntroWZXPerLanguage)
+	#endif
+}
+
+var battlefieldsTable: CommonStructTable {
+	return CommonStructTable(index: .BattleFields, properties: battlefieldsStruct)
+}
 
 #if GAME_XD
 var battleStruct: GoDStruct {
@@ -66,11 +101,19 @@ var battleStruct: GoDStruct {
 		.short(name: "Battle CD ID", description: "Set programmatically at run time so is always set to 0 in the game files", type: .uint),
 		.word(name: "Battle Identifier String", description: "", type: .msgID(file: .dol)),
 		.word(name: "BGM ID", description: "", type: .uintHex),
-		.word(name: "Unknown 2", description: "", type: .uintHex)
+		.word(name: "Unknown 2", description: "", type: .uintHex),
+		.word(name: "Colosseum Round", description: "wzx id for intro text", type: .colosseumRound)
 		]
-	+ (region == .EU ? [.array(name: "Unknown Values", description: "Only exist in the PAL version", property: .word(name: "", description: "", type: .uintHex), count: 4)] : [])
+	+ (region == .EU ? [
+		// The PAL discs carry the round announcement once per extra language,
+		// after the English one. Measured on both retail PAL common.rels: the
+		// four players land on the US row's offsets + 0x10 for every row.
+		.word(name: "Colosseum Round German", description: "", type: .colosseumRound),
+		.word(name: "Colosseum Round French", description: "", type: .colosseumRound),
+		.word(name: "Colosseum Round Italian", description: "", type: .colosseumRound),
+		.word(name: "Colosseum Round Spanish", description: "", type: .colosseumRound)
+	] : [])
 	+ [
-		.word(name: "Colosseum Round", description: "wzx id for intro text", type: .colosseumRound),
 		.array(name: "Players", description: "", property: .subStruct(name: "Battle Player", description: "", property: GoDStruct(name: "Battle Player", format: [
 			.short(name: "Deck ID", description: "", type: .deckID),
 			.short(name: "Trainer ID", description: "Use deck 0, id 5000 for the player's team", type: .uint),
@@ -80,7 +123,8 @@ var battleStruct: GoDStruct {
 	])
 }
 #else
-let battleStruct = GoDStruct(name: "Battle", format: [
+var battleStruct: GoDStruct {
+	return GoDStruct(name: "Battle", format: [
 	.byte(name: "Battle Type", description: "", type: .battleType),
 	.byte(name: "Battle Style", description: "", type: .battleStyle),
 	.byte(name: "Unknown Flag", description: "", type: .bool),
@@ -88,12 +132,24 @@ let battleStruct = GoDStruct(name: "Battle", format: [
 	.word(name: "Name ID", description: "", type: .msgID(file: .common_rel)),
 	.word(name: "BGM ID", description: "", type: .uintHex),
 	.word(name: "Unknown 3", description: "", type: .uintHex),
-	.word(name: "Colosseum Round", description: "", type: .colosseumRound),
+	.word(name: "Colosseum Round", description: "", type: .colosseumRound)
+	]
+	+ (region == .EU ? [
+		// The PAL discs carry the round announcement once per extra language,
+		// after the English one. Measured on both retail PAL common.rels: the
+		// four players land on the US row's offsets + 0x10 for every row.
+		.word(name: "Colosseum Round German", description: "", type: .colosseumRound),
+		.word(name: "Colosseum Round French", description: "", type: .colosseumRound),
+		.word(name: "Colosseum Round Italian", description: "", type: .colosseumRound),
+		.word(name: "Colosseum Round Spanish", description: "", type: .colosseumRound)
+	] : [])
+	+ [
 	.array(name: "Players", description: "", property: .subStruct(name: "Battle Player", description: "", property: GoDStruct(name: "Battle Player", format: [
 		.short(name: "Trainer ID", description: "id 1 is the player", type: .indexOfEntryInTable(table: trainersTable, nameProperty: nil)),
 		.word(name: "Controller Index", description: "0 for AI", type: .playerController),
 	])), count: 4)
-])
+	])
+}
 #endif
 var battlesTable: CommonStructTable {
 	return CommonStructTable(index: .Battles, properties: battleStruct)

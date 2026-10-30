@@ -30,7 +30,7 @@ let menuDataTable = GoDStructTable(file: .dol, properties: menuDataStruct) { (fi
 	case .EU:
 		return 0x2FAFB0
 	case .JP:
-		return 0x2F3E1C
+		return 0x2F3E10
 	case .OtherGame:
 		return 0
 	}

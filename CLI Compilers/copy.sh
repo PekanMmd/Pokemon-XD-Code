@@ -12,6 +12,7 @@ cp .build/debug/PBR-CLI out/
 cp "$PWD/JSON/XD/Move Categories.json" out/Assets/XD/
 cp "$PWD/JSON/XD/Move Effects.json" out/Assets/XD/
 cp "$PWD/JSON/XD/Original Pokemon.json" out/Assets/XD/
+cp "$PWD/JSON/pokeAPI.json" out/Assets/XD/
 cp "$PWD/JSON/XD/Moves raw.json" out/Assets/XD/
 cp "$PWD/JSON/XD/Pokemon Stats raw.json" out/Assets/XD/
 cp "$PWD/JSON/XD/Room IDs.json" out/Assets/XD/
@@ -26,6 +27,7 @@ cp "$PWD/JSON/XD/Original Pokemon.json" out/Assets/Colosseum/
 cp "$PWD/JSON/XD/Items.json" out/Assets/Colosseum/
 cp "$PWD/JSON/Colosseum/Move Effects.json" out/Assets/Colosseum/
 cp "$PWD/JSON/Colosseum/Room IDs.json" out/Assets/Colosseum/
+cp "$PWD/JSON/pokeAPI.json" out/Assets/Colosseum/
 cp "$PWD/JSON/Colosseum/Move Categories.json" out/Assets/Colosseum/
 
 # PBR Assets

@@ -39,19 +39,12 @@ let itemsTable = GoDStructTable(file: .dol, properties: itemsStruct, documentByI
 	kNumberOfItems
 }
 
+// The table the game reaches item records through: zz_801440A0 maps the stored
+// item id to a row here. 548 entries, measured on the US disc - identity below
+// 339, zero for 339-499, then 500-547 -> rows 349-396, and zero past 547.
 let validItemsTable = GoDStructTable(file: .dol, properties: validItemStruct) { (file) -> Int in
-	return kFirstValidItemOffset
-} numberOfEntriesInFile: { (file) -> Int in
-	return 1220
-}
-
-let validItemStruct2 = GoDStruct(name: "Valid Item 2", format: [
-	.short(name: "Item ID", description: "", type: .itemID)
-])
-
-let validItemsTable2 = GoDStructTable(file: .dol, properties: validItemStruct2) { (file) -> Int in
 	return kFirstValidItem2Offset
 } numberOfEntriesInFile: { (file) -> Int in
-	return 1220
+	return 548
 }
 #endif

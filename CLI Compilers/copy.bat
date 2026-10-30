@@ -17,6 +17,7 @@ REM GoD Assets
 copy "%cd%\JSON\XD\Move Categories.json" "out\Assets\XD\Move Categories.json"
 copy "%cd%\JSON\XD\Move Effects.json" "out\Assets\XD\Move Effects.json"
 copy "%cd%\JSON\XD\Original Pokemon.json" "out\Assets\XD\Original Pokemon.json"
+copy "%cd%\JSON\pokeAPI.json" "out\Assets\XD\pokeAPI.json"
 copy "%cd%\JSON\XD\Moves raw.json" "out\Assets\XD\Moves raw.json"
 copy "%cd%\JSON\XD\Pokemon Stats raw.json" "out\Assets\XD\Pokemon Stats raw.json"
 copy "%cd%\JSON\XD\Room IDs.json" "out\Assets\XD\Room IDs.json"
@@ -31,6 +32,7 @@ copy "%cd%\JSON\XD\Original Pokemon.json" "out\Assets\Colosseum\Original Pokemon
 copy "%cd%\JSON\XD\Items.json" "out\Assets\Colosseum\Items.json"
 copy "%cd%\JSON\Colosseum\Move Effects.json" "out\Assets\Colosseum\Move Effects.json"
 copy "%cd%\JSON\Colosseum\Room IDs.json" "out\Assets\Colosseum\Room IDs.json"
+copy "%cd%\JSON\pokeAPI.json" "out\Assets\Colosseum\pokeAPI.json"
 copy "%cd%\JSON\Colosseum\Move Categories.json" "out\Assets\Colosseum\Move Categories.json"
 
 REM PBR Assets

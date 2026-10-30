@@ -62,14 +62,14 @@ var pkxPokemonModelsTable: GoDStructTable {
 		if game == .Colosseum {
 			switch region  {
 			case .US: offset = 0x397b90
-			case .EU: offset = 0x3e5028
+			case .EU: offset = 0x3e5030
 			case .JP: offset = 0x384300
 			case .OtherGame: offset = -1
 			}
 		} else {
 			switch region  {
 			case .US: offset = 0x41dc78
-			case .EU: offset = 0x45867c
+			case .EU: offset = 0x458678
 			case .JP: offset = 0x3fb310
 			case .OtherGame: offset = -1
 			}
@@ -88,7 +88,7 @@ var shinyPKXPokemonModelsTable: GoDStructTable {
 			switch region  {
 			case .US: startOffset = 0x371f20
 			case .EU: startOffset = 0x3bf3a8
-			case .JP: startOffset = 0x35e690
+			case .JP: startOffset = 0x35e688
 			case .OtherGame: startOffset = -1
 			}
 		} else {
@@ -105,14 +105,14 @@ var shinyPKXPokemonModelsTable: GoDStructTable {
 		if game == .Colosseum {
 			switch region  {
 			case .US: offset = 0x397bb8
-			case .EU: offset = 0x3e5050
+			case .EU: offset = 0x3e5058
 			case .JP: offset = 0x384328
 			case .OtherGame: offset = -1
 			}
 		} else {
 			switch region  {
 			case .US: offset = 0x41dc98
-			case .EU: offset = 0x45869c
+			case .EU: offset = 0x458698
 			case .JP: offset = 0x3fb330
 			case .OtherGame: offset = -1
 			}
@@ -153,14 +153,14 @@ var pkxTrainerModelsTable: GoDStructTable {
 		if game == .Colosseum {
 			switch region  {
 			case .US: offset = 0x397b88
-			case .EU: offset = 0x3e5020
+			case .EU: offset = 0x3e5028
 			case .JP: offset = 0x3842f8
 			case .OtherGame: offset = -1
 			}
 		} else {
 			switch region  {
 			case .US: offset = 0x41dc70
-			case .EU: offset = 0x458674
+			case .EU: offset = 0x458670
 			case .JP: offset = 0x3fb308
 			case .OtherGame: offset = -1
 			}
@@ -178,7 +178,7 @@ var deoxysPKXModelsTable: GoDStructTable {
 		let startOffset = {
 			switch region  {
 			case .US: return 0x40ff60
-			case .EU: return 0x44a95c
+			case .EU: return 0x44a958
 			case .JP: return 0x3ed610
 			case .OtherGame: return -1
 			}
@@ -188,7 +188,7 @@ var deoxysPKXModelsTable: GoDStructTable {
 		let offset = {
 			switch region  {
 			case .US: return 0x41dca0
-			case .EU: return 0x4586a4
+			case .EU: return 0x4586a0
 			case .JP: return 0x3fb338
 			case .OtherGame: return -1
 			}
@@ -205,7 +205,7 @@ var deoxysShinyPKXModelsTable: GoDStructTable {
 		let startOffset = {
 			switch region  {
 			case .US: return 0x40ff80
-			case .EU: return 0x44a97c
+			case .EU: return 0x44a978
 			case .JP: return 0x3ed630
 			case .OtherGame: return -1
 			}
@@ -215,7 +215,7 @@ var deoxysShinyPKXModelsTable: GoDStructTable {
 		let offset = {
 			switch region  {
 			case .US: return 0x41dca8
-			case .EU: return 0x4586ac
+			case .EU: return 0x4586a8
 			case .JP: return 0x3fb340
 			case .OtherGame: return -1
 			}
@@ -234,14 +234,14 @@ var unownPKXModelsTable: GoDStructTable {
 		if game == .Colosseum {
 			switch region  {
 			case .US: startOffset = 0x371e40
-			case .EU: startOffset = 0x3bf2c0
+			case .EU: startOffset = 0x3bf2c8
 			case .JP: startOffset = 0x35e5a8
 			case .OtherGame: startOffset = -1
 			}
 		} else {
 			switch region  {
 			case .US: startOffset = 0x40cd08
-			case .EU: startOffset = 0x447624
+			case .EU: startOffset = 0x447620
 			case .JP: startOffset = 0x3ea3b8
 			case .OtherGame: startOffset = -1
 			}
@@ -252,14 +252,14 @@ var unownPKXModelsTable: GoDStructTable {
 		if game == .Colosseum {
 			switch region  {
 			case .US: offset = 0x397bb0
-			case .EU: offset = 0x3e5048
+			case .EU: offset = 0x3e5050
 			case .JP: offset = 0x384320
 			case .OtherGame: offset = -1
 			}
 		} else {
 			switch region  {
 			case .US: offset = 0x41dc90
-			case .EU: offset = 0x458694
+			case .EU: offset = 0x458690
 			case .JP: offset = 0x3fb328
 			case .OtherGame: offset = -1
 			}
@@ -281,7 +281,7 @@ var wzxTable: GoDStructTable {
 	GoDStructTable(file: .dol, properties: wzxStruct) { (_) -> Int in
 		switch region {
 		case .US: return 0x40d0f0
-		case .EU: return 0x447a0c
+		case .EU: return 0x447a08
 		case .JP: return 0x3ea7a0
 		case .OtherGame: return -1
 		}
@@ -313,7 +313,7 @@ var wzxMoveTable: GoDStructTable {
 		let offset: Int
 		switch region  {
 		case .US: offset = 0x41dc68
-		case .EU: offset = 0x45866c
+		case .EU: offset = 0x458668
 		case .JP: offset = 0x3fb300
 		case .OtherGame: offset = -1
 		}
@@ -353,7 +353,7 @@ var wzxMoveTable: GoDStructTable {
 		let offset: Int
 		switch region  {
 		case .US: offset = 0x397b80
-		case .EU: offset = 0x3e5018
+		case .EU: offset = 0x3e5020
 		case .JP: offset = 0x3842f0
 		case .OtherGame: offset = -1
 		}

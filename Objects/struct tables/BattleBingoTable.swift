@@ -13,14 +13,20 @@ let mysteryPanelsStruct = GoDStruct(name: "Mystery Panel", format: [
 ])
 
 let bingoPokemonStruct = GoDStruct(name: "Battle Bingo Pokemon", format: [
-	.byte(name: "Shows Secondary Type on Card", description: "Whether to show the pokemon's second type instead of the first type", type: .bool),
+	.byte(name: "Type Slot", description: "Which of the species' two types the panel shows (getPanelType)", type: .uint),
 	.byte(name: "Use Secondary Ability", description: "Where the pokemon has its first ability slot or second", type: .bool),
 	.byte(name: "Nature", description: "The pokemon's nature", type: .natureID),
 	.byte(name: "Gender", description: "The pokemon's gender", type: .genderID),
 	.short(name: "Species", description: "The pokemon species", type: .pokemonID),
 	.short(name: "Move", description: "The one move the pokemon will know", type: .moveID),
-	.byte(name: "Unknown 3", description: "", type: .uintHex),
-	.byte(name: "Unknown 4", description: "", type: .uintHex),
+	// One u16, not two bytes: getPanelHoseiKind reads (v >> 12) & 0xF and
+	// getPanelHoseiVal reads v & 0xFF. Splitting it into bytes reported the
+	// 0x2246 row as EV stat 0x22.
+	.bitMask(name: "EV Bonus", description: "An EV the panel awards; 0 for none", length: .short, values: [
+		(name: "EV Stat", type: .uint, numberOfBits: 4, firstBitIndexLittleEndian: 12, mod: nil, div: nil, scale: nil),
+		(name: "Unknown Bits", type: .uint, numberOfBits: 4, firstBitIndexLittleEndian: 8, mod: nil, div: nil, scale: nil),
+		(name: "EV Amount", type: .uint, numberOfBits: 8, firstBitIndexLittleEndian: 0, mod: nil, div: nil, scale: nil),
+	]),
 ])
 
 let battleBingoCardStruct = GoDStruct(name: "Battle Bingo Card", format: [
@@ -28,9 +34,9 @@ let battleBingoCardStruct = GoDStruct(name: "Battle Bingo Card", format: [
 	.byte(name: "Difficulty", description: "", type: .uint),
 	.byte(name: "Sub index", description: "Index within difficulty level", type: .uint),
 	.byte(name: "Pokemon Level", description: "All pokemon will be set to this level for this card", type: .uint),
-	.byte(name: "Unknown 1", description: "", type: .uintHex),
-	.byte(name: "Unknown 2", description: "", type: .uintHex),
-	.byte(name: "Pokemon Count", description: "Number of Pokemon on Card, including starter", type: .uint),
+	.byte(name: "Unknown 1", description: "Unread; 2 on every card", type: .uintHex),
+	.byte(name: "Master Ball Count", description: "Master Balls the card starts with (getBall)", type: .uint),
+	.byte(name: "Pokemon Count", description: "Number of Pokemon on Card, including starter. Unread; the game assumes 14", type: .uint),
 	.byte(name: "Myster Panel Count", description: "Number of Mystery Panels on card", type: .uint),
 	.word(name: "Name ID", description: "Msg ID of card's name", type: .msgID(file: .typeAndFsysName(.msg, "D4_tower_1F_2"))),
 	.word(name: "Description", description: "Msg ID of description for card", type: .msgID(file: .typeAndFsysName(.msg, "D4_tower_1F_2"))),

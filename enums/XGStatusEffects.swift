@@ -12,8 +12,8 @@ var kFirstStatusEffectOffset: Int {
 	if game == .XD {
 		switch region {
 		case .US: return 0x3f93e0
-		case .EU: return 0x433d0c
-		case .JP: return 0x3d6aec
+		case .EU: return 0x433cc0
+		case .JP: return 0x3d6aa0
 		case .OtherGame: return -1
 		}
 	} else {
@@ -27,7 +27,9 @@ var kFirstStatusEffectOffset: Int {
 } // in Start.dol
 
 let kSizeOfStatusEffect = 0x14
-let kNumberOfStatusEffects = 87
+// Colosseum's table ends at 86 entries: row 86 on the US, PAL and JP discs is
+// already the pointer array that follows it. XD's has 87.
+var kNumberOfStatusEffects: Int { game == .Colosseum ? 86 : 87 }
 
 let kStatusEffectDurationOffset = 0x4
 let kStatusEffectNameIDOffset = 0x10

@@ -14,7 +14,9 @@ enum XGItems {
 	
 	var index : Int {
 		switch self {
-		case .index(let i): return (i > CommonIndexes.NumberOfItems.value && i < 0x250) ? i - 150 : i
+		// Key-item ids are row + 150, so the id space ends at NumberOfItems + 150
+		// (593 on retail - BATTLE CD 60). The old 0x250 bound excluded the last two.
+		case .index(let i): return (i > CommonIndexes.NumberOfItems.value && i < CommonIndexes.NumberOfItems.value + 150) ? i - 150 : i
 		}
 	}
 	

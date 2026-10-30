@@ -263,7 +263,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 		}
 		return DiscordPlaysOrre(discordBotToken: botID)
 	}()
-	#else
+	#elseif !GAME_PBR
+	// DiscordPlaysOrre isn't a member of the PBR target, so even this stub has to
+	// go: its only use site is already behind !GAME_PBR.
 	let discordDiscordPlaysOrre: DiscordPlaysOrre? = nil
 	#endif
 	

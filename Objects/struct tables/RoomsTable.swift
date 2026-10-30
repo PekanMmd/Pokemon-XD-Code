@@ -127,7 +127,7 @@ let worldMapLocationStruct = GoDStruct(name: "World Map Location", format: [
 	.word(name: "Unused Text ID", description: "", type: .msgID(file: .nameAndFsysName("world_map.msg", "world_map"))),
 ])
 
-let worldMapLocationsTable = CommonStructTable(index: .WorldMapLocations, properties: doorStruct)
+let worldMapLocationsTable = CommonStructTable(index: .WorldMapLocations, properties: worldMapLocationStruct)
 #endif
 
 let roomCharactersStruct = GoDStruct(name: "Room Character", format: [

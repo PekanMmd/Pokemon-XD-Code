@@ -31,7 +31,6 @@ var structTablesList: [GoDStructTableFormattable] {
 	tables += [
 		textureRenderingTable,
 		validItemsTable,
-		validItemsTable2,
 		itemsTable,
 		typesTable,
 		scriptBuiltInFunctionsTable

@@ -191,9 +191,7 @@ class XGUtility {
 									}
 									if let image = XGImage.loadImageData(fromFile: imageFile) {
 										let referenceTexture = file.texture
-										let forceIndexed = referenceTexture.data.getByteAtOffset(kTextureIndexOffset) == 1
 										let texture = image.getTexture(format: referenceTexture.format, paletteFormat: referenceTexture.paletteFormat)
-										texture.forceIndexedValue = forceIndexed
 										texture.file = file
 										texture.save()
 									}

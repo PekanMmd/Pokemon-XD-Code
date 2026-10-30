@@ -115,7 +115,7 @@ final class XGMove: NSObject, Codable {
 		
 		self.moveIndex       = index
 
-		let safeIndex = index < kNumberOfItems ? index : 0
+		let safeIndex = index < kNumberOfMoves ? index : 0
 		self.startOffset     = CommonIndexes.Moves.startOffset + (safeIndex * kSizeOfMoveData)
 		
 		self.contactFlag	 = rel.getByteAtOffset(startOffset + kContactFlagOffset)    == 1

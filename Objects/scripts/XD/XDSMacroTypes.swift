@@ -368,9 +368,9 @@ indirect enum XDSMacroTypes {
 	var autocompleteValues: [Int] {
 		switch self {
 		case .pokemon: return allPokemonArray().map{ $0.index }
-		case .item: return allItemsArray().map{ $0.index }
+		case .item: return allItemsArray().map{ $0.scriptIndex }
 		case .model: return XGFsys(file: .fsys("people_archive")).identifiers
-		case .move: return allPokemonArray().map{ $0.index }
+		case .move: return allMovesArray().map{ $0.index }
 		case .room: return XGRoom.allValues.map{ $0.roomID }.sorted()
 		case .flag: return XDSFlags.allCases.map{ $0.rawValue }
 		case .talk: return XDSTalkTypes.allCases.map{ $0.rawValue }

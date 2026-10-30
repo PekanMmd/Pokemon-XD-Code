@@ -11,7 +11,7 @@ import Foundation
 let kTextureWidthOffset = 0x00
 let kTextureHeightOffset = 0x02
 let kTextureBPPOffset = 0x04      // bits per pixel
-let kTextureIndexOffset = 0x5
+let kTextureUnknownOffset = 0x5 // always 1 on every retail texture, indexed or not; not an indexed flag
 let kTextureFormatOffset = 0xb
 let kPaletteFormatOffset = 0xf
 let kTexturePointerOffset = 0x28
@@ -33,7 +33,6 @@ class GoDTexture {
 	var paletteStart = 0
 	var format = GoDTextureFormats.C8
 	var paletteFormat = GoDTextureFormats.IA8
-	var forceIndexedValue = false // for some reason non indexed formats set the indexed flag under some unknown circumstances
 	
 	var isIndexed : Bool {
 		return format.isIndexed
@@ -146,7 +145,7 @@ class GoDTexture {
 		self.data.replaceWordAtOffset(startOffset + kPalettePointerOffset, withBytes: UInt32(self.paletteStart - startOffset))
 		self.data.replaceByteAtOffset(startOffset + kTextureFormatOffset, withByte: self.format.rawValue)
 		self.data.replaceByteAtOffset(startOffset + kPaletteFormatOffset, withByte: self.paletteFormat.paletteID ?? 0)
-		self.data.replaceByteAtOffset(startOffset + kTextureIndexOffset, withByte: forceIndexedValue || format.isIndexed ? 1 : 0)
+		self.data.replaceByteAtOffset(startOffset + kTextureUnknownOffset, withByte: 1)
 	}
 	
 	func save() {

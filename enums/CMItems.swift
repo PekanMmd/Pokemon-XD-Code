@@ -13,7 +13,8 @@ enum XGItems {
 	
 	var index : Int {
 		switch self {
-		case .index(let i): return (i > kNumberOfItems && i < 0x250) ? i - 151 : i
+		// Key-item ids are row + 151, so the id space ends at kNumberOfItems + 151.
+		case .index(let i): return (i > kNumberOfItems && i < kNumberOfItems + 151) ? i - 151 : i
 		}
 	}
 	
@@ -22,8 +23,10 @@ enum XGItems {
 	}
 	
 	var scriptIndex : Int {
-		// index used in scripts and pokemarts is different for key items
-		return index >= 0x15e ? index + 151 : index
+		// index used in scripts and pokemarts is different for key items.
+		// Colosseum's first key item is row 349 (JAIL KEY), which the DOL's
+		// id -> row table maps from id 500; XD's first is row 350.
+		return index >= 0x15d ? index + 151 : index
 	}
 	
 	var description : String {

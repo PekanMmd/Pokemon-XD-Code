@@ -24,19 +24,38 @@ project = XcodeProject.load(projpath)
 groups = project.objects.get_objects_in_section('PBXGroup')
 
 # helper functions
+parentsByChild = {}
+for group in groups:
+    for child in group.children:
+        parentsByChild[child] = group
+
+def groupPath(group):
+    if 'path' not in group or not group.path:
+        return ''
+    # The Objects group is spelled lowercase in the project file while the
+    # directory on disk is capitalised; only case-insensitive macOS hides it.
+    return 'Objects' if group.path == 'objects' else group.path
+
 def getFilePath(file):
-    ref = project.get_object(file).fileRef 
-    child_group = next(filter(lambda group: ref in group.children, groups))
-    parent_group = [g for g in groups if child_group.get_id() in g.children]
-    child_path = child_group.path if 'path' in child_group else ''
-    parent_path = parent_group[0].path if len(parent_group) and 'path' in parent_group[0] else ''
-    if parent_path == "objects":
-        parent_path = 'Objects'
-    if parent_path != '' and not os.path.isdir(parent_path):
-        parent_path = ''
-    if parent_path in child_path:
-        parent_path = ''
-    return os.path.join(parent_path, child_path, ref._get_comment()) # add for abs: dirpath, 
+    """Project-relative path of a build file, resolved against the filesystem.
+
+    Groups nest arbitrarily deep (Objects/managers/swift-png/PNG/Decoding,
+    Objects/processes/Dolphin) and some carry a root-relative path while others
+    carry only their own name, so neither a fixed two-level join nor a blind
+    ancestry join is correct. Prepend ancestors' paths one at a time and stop at
+    the first that names a file that exists."""
+    refId = project.get_object(file).fileRef
+    ref = project.get_object(refId)
+    name = ref.path if 'path' in ref and ref.path else ref._get_comment()
+
+    relative = name
+    group = parentsByChild.get(refId)
+    while not os.path.isfile(os.path.join(dirpath, relative)) and group is not None:
+        component = groupPath(group)
+        if component:
+            relative = os.path.join(component, relative)
+        group = parentsByChild.get(group.get_id())
+    return relative # add for abs: dirpath, 
 
 def getBuildPhase(buildPhases, name):
     phaseId = next(filter(lambda phase: phase._get_comment() == name, buildPhases))
@@ -59,6 +78,16 @@ ColoAssetTarget = project.get_target_by_name(ColoGUITargetName)
 PBRTarget = project.get_target_by_name(PBRCLITargetName)
 PBRAssetTarget = project.get_target_by_name(PBRGUITargetName)
 
+def checkPaths(label, paths):
+    """A path that does not resolve used to be emitted anyway, as a dangling
+    symlink that only surfaced as a 'cannot find type' error much later."""
+    missing = [p for p in paths if not os.path.exists(os.path.join(dirpath, p))]
+    if missing:
+        print(f"error: {label}: {len(missing)} file(s) in the Xcode target do not exist at the resolved path:")
+        for p in missing:
+            print("  " + p)
+        sys.exit(1)
+
 # Read XD Source files
 GoDSources = getFiles(GoDTarget, "Sources")
 # Read Colosseum Source files
@@ -72,6 +101,11 @@ GoDAssets = getFiles(GoDAssetTarget, "Resources")
 ColoAssets = getFiles(ColoAssetTarget, "Resources")
 # Read PBR Assets
 PBRAssets = getFiles(PBRAssetTarget, "Resources")
+
+for label, paths in [("GoD-CLI Sources", GoDSources), ("Colosseum-CLI Sources", ColoSources),
+                     ("PBR-CLI Sources", PBRSources), ("GoD Assets", GoDAssets),
+                     ("Colo Assets", ColoAssets), ("PBR Assets", PBRAssets)]:
+    checkPaths(label, paths)
 
 # Generate symlink scripts Unix (Linux + Darwin)
 unix_link_preamble = f"""
