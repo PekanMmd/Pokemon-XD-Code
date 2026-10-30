@@ -5271,8 +5271,8 @@ import Foundation
 //	.b(ghost2Branch + 4)
 //])
 //
-//// flame orb / toxic orb poison heal
-//
+// flame orb / toxic orb poison heal
+
 //XGAbilities.ability(50).name.duplicateWithString("Poison Heal").replace()
 //XGAbilities.ability(50).adescription.duplicateWithString("Heals when poisoned.").replace()
 //
@@ -5469,163 +5469,163 @@ import Foundation
 //	.b(orbBranch + 0x4)
 //])
 
-//// ability capsule
-//
-//let capsuleFuncStart = 0xB9AB08
-//let selectPokemon = 0x2420c
-//let storePokemonPointer = 0x24148
-//let displayMessage = 0x117468 // r3 : 2  |  r4 : message string id | r5 & r6: 0
-//let waitMessage = 0x1173a8 // r3 = 1
-//let getName = 0x149584 // param index 0x16
-//let setMessageParam = 0x2370ec // r3 = param index, r4 = value
-//let getAbility = 0x1416a4 // param indexes 0x1a & 0x1b
-//let abilityGetPointer = 0x144298
-//let abilityPointerGetNameID = 0x144280
-//let stringIDGetPointer = 0x107300
-//let getAbilityIndex = 0x1491d0
-//let itemMessage = 0xa481c
-//let closeWindow = 0x241e0
-//let getSpecies = 0x1470c4
-//let speciesGetStats = 0x146078
-//let statsGetAbilityWithIndex = 0x145c80
-//
-//XGAssembly.replaceRELASM(startOffset: capsuleFuncStart - kRELtoRAMOffsetDifference, newASM: [
-//
-//	.stwu(.sp, .sp, -0x40),
-//	.mflr(.r0),
-//	.stw(.r0, .sp, 0x44),
-//	.stmw(.r23, .sp, 0x1c),
-//	.mr(.r23, .r4),
-//
-//	// select party pokemon
-//	.li(.r3, 0),
-//	.li(.r4, 1),
-//	.bl(selectPokemon),
-//	.cmpwi(.r3, 0),
-//	.bge_f(0, 0x20),
-//
-//	// return
-//	.bl(closeWindow),
-//	.li(.r3, 1),
-//	.lmw(.r23, .sp, 0x1c),
-//	.lwz(.r0, .sp, 0x44),
-//	.mtlr(.r0),
-//	.addi(.sp, .sp, 0x40),
-//	.blr,
-//
-//	// store pokemon pointer
-//	.mr(.r27, .r3),
-//	.addi(.r4, .sp, 12),
-//	.addi(.r5, .sp,  8),
-//	.bl(storePokemonPointer),
-//	.lwz(.r3, .sp, 12),
-//	.mr(.r31, .r3),
-//
-//	// check if has second ability
-//	.bl(getSpecies),
-//	.bl(speciesGetStats),
-//	.li(.r4, 1),
-//	.bl(statsGetAbilityWithIndex),
-//	.cmpwi(.r3, 0),
-//	.bne_f(0, 0x30),
-//
-//	// ability capsule useless
-//
-//	.lis(.r3, 0x1),
-//	.subi(.r3, .r3, (0x10000 - 0xe2c4)),
-//	.bl(itemMessage),
-//	.mr(.r3, .r27),
-//	.bl(closeWindow),
-//
-//	// return
-//	.li(.r3, 1),
-//	.lmw(.r23, .sp, 0x1c),
-//	.lwz(.r0, .sp, 0x44),
-//	.mtlr(.r0),
-//	.addi(.sp, .sp, 0x40),
-//	.blr,
-//
-//	// get pokemon name
-//	.mr(.r3, .r31),
-//	.bl(getName),
-//	.mr(.r30, .r3),
-//
-//	// get ability before
-//	.mr(.r3, .r31),
-//	.bl(getAbility),
-//	.bl(abilityGetPointer),
-//	.bl(abilityPointerGetNameID),
-//	.bl(stringIDGetPointer),
-//	.mr(.r29, .r3),
-//
-//	// switch abilities
-//	.mr(.r3, .r31),
-//	.bl(getAbilityIndex),
-//	.cmpwi(.r3, 1),
-//
-//	.lbz(.r3, .r31, 0x1d),
-//	.beq_f(0, 0xc),
-//
-//	.addi(.r3, .r3, 0x40),
-//	.b_f(0, 8),
-//	.subi(.r3, .r3, 0x40),
-//	.stb(.r3, .r31, 0x1d),
-//
-//	// get ability after
-//	.mr(.r3, .r31),
-//	.bl(getAbility),
-//	.bl(abilityGetPointer),
-//	.bl(abilityPointerGetNameID),
-//	.bl(stringIDGetPointer),
-//	.mr(.r28, .r3),
-//
-//	// set message params
-//	.li(.r3, 0x16),
-//	.mr(.r4, .r30),
-//	.bl(setMessageParam),
-//	.li(.r3, 0x1a),
-//	.mr(.r4, .r29),
-//	.bl(setMessageParam),
-//	.li(.r3, 0x1b),
-//	.mr(.r4, .r28),
-//	.bl(setMessageParam),
-//
-//	// display message
-//	.lis(.r3, 0x1),
-//	.subi(.r3, .r3, (0x10000 - 0xe2c3)),
-//	.bl(itemMessage),
-//	.mr(.r3, .r27),
-//	.bl(closeWindow),
-//
-//	// return
-//	.li(.r0, 1),
-//	.stw(.r0, .r23, 0),
-//	.li(.r3, 0),
-//	.lmw(.r23, .sp, 0x1c),
-//	.lwz(.r0, .sp, 0x44),
-//	.mtlr(.r0),
-//	.addi(.sp, .sp, 0x40),
-//	.blr,
-//
-//])
-//// set used capsule strings in start.dol string table by replacing unused string
-//getStringSafelyWithID(id: 0xe2c3).duplicateWithString("[16]'s ability changed from [1a][New Line]to [1b]![Dialogue End]").replace()
-//getStringSafelyWithID(id: 0xe2c4).duplicateWithString("The ability could not be changed.[Dialogue End]").replace()
-//
-//let ac = XGItem(index: 55)
-//ac.name.duplicateWithString("Ability Capsule").replace()
-//ac.descriptionString.duplicateWithString("Switches a[New Line]Pokémon's ability.").replace()
-//ac.holdItemID = 0
-//ac.bagSlot = .items
-//ac.canBeHeld = true
-//ac.couponPrice = 500
-//ac.price = 2000
-//ac.friendshipEffects = [0,0,0]
-//ac.inBattleUseID = 0
-//ac.parameter = 0
-//ac.function1 = UInt32(capsuleFuncStart) + 0x80000000
-//ac.function2 = ac.function1
-//ac.save()
+// ability capsule
+
+let capsuleFuncStart = 0xB9AB08
+let selectPokemon = 0x2420c
+let storePokemonPointer = 0x24148
+let displayMessage = 0x117468 // r3 : 2  |  r4 : message string id | r5 & r6: 0
+let waitMessage = 0x1173a8 // r3 = 1
+let getName = 0x149584 // param index 0x16
+let setMessageParam = 0x2370ec // r3 = param index, r4 = value
+let getAbility = 0x1416a4 // param indexes 0x1a & 0x1b
+let abilityGetPointer = 0x144298
+let abilityPointerGetNameID = 0x144280
+let stringIDGetPointer = 0x107300
+let getAbilityIndex = 0x1491d0
+let itemMessage = 0xa481c
+let closeWindow = 0x241e0
+let getSpecies = 0x1470c4
+let speciesGetStats = 0x146078
+let statsGetAbilityWithIndex = 0x145c80
+
+XGAssembly.replaceRELASM(startOffset: capsuleFuncStart - kRELtoRAMOffsetDifference, newASM: [
+
+	.stwu(.sp, .sp, -0x40),
+	.mflr(.r0),
+	.stw(.r0, .sp, 0x44),
+	.stmw(.r23, .sp, 0x1c),
+	.mr(.r23, .r4),
+
+	// select party pokemon
+	.li(.r3, 0),
+	.li(.r4, 1),
+	.bl(selectPokemon),
+	.cmpwi(.r3, 0),
+	.bge_f(0, 0x20),
+
+	// return
+	.bl(closeWindow),
+	.li(.r3, 1),
+	.lmw(.r23, .sp, 0x1c),
+	.lwz(.r0, .sp, 0x44),
+	.mtlr(.r0),
+	.addi(.sp, .sp, 0x40),
+	.blr,
+
+	// store pokemon pointer
+	.mr(.r27, .r3),
+	.addi(.r4, .sp, 12),
+	.addi(.r5, .sp,  8),
+	.bl(storePokemonPointer),
+	.lwz(.r3, .sp, 12),
+	.mr(.r31, .r3),
+
+	// check if has second ability
+	.bl(getSpecies),
+	.bl(speciesGetStats),
+	.li(.r4, 1),
+	.bl(statsGetAbilityWithIndex),
+	.cmpwi(.r3, 0),
+	.bne_f(0, 0x30),
+
+	// ability capsule useless
+
+	.lis(.r3, 0x1),
+	.subi(.r3, .r3, (0x10000 - 0xe2c4)),
+	.bl(itemMessage),
+	.mr(.r3, .r27),
+	.bl(closeWindow),
+
+	// return
+	.li(.r3, 1),
+	.lmw(.r23, .sp, 0x1c),
+	.lwz(.r0, .sp, 0x44),
+	.mtlr(.r0),
+	.addi(.sp, .sp, 0x40),
+	.blr,
+
+	// get pokemon name
+	.mr(.r3, .r31),
+	.bl(getName),
+	.mr(.r30, .r3),
+
+	// get ability before
+	.mr(.r3, .r31),
+	.bl(getAbility),
+	.bl(abilityGetPointer),
+	.bl(abilityPointerGetNameID),
+	.bl(stringIDGetPointer),
+	.mr(.r29, .r3),
+
+	// switch abilities
+	.mr(.r3, .r31),
+	.bl(getAbilityIndex), // for colo, .lbz(.r3, .r31, 0x1d)
+	.cmpwi(.r3, 1),
+
+	.lbz(.r3, .r31, 0x1d), // for colo, use offset 0xcc
+	.beq_f(0, 0xc),
+
+	.addi(.r3, .r3, 0x40), // for colo, set this to 0x1
+	.b_f(0, 8),
+	.subi(.r3, .r3, 0x40), // for colo, set this to 0x1
+	.stb(.r3, .r31, 0x1d), // for colo, use offset 0xcc
+
+	// get ability after
+	.mr(.r3, .r31),
+	.bl(getAbility),
+	.bl(abilityGetPointer),
+	.bl(abilityPointerGetNameID),
+	.bl(stringIDGetPointer),
+	.mr(.r28, .r3),
+
+	// set message params
+	.li(.r3, 0x16),
+	.mr(.r4, .r30),
+	.bl(setMessageParam),
+	.li(.r3, 0x1a),
+	.mr(.r4, .r29),
+	.bl(setMessageParam),
+	.li(.r3, 0x1b),
+	.mr(.r4, .r28),
+	.bl(setMessageParam),
+
+	// display message
+	.lis(.r3, 0x1),
+	.subi(.r3, .r3, (0x10000 - 0xe2c3)),
+	.bl(itemMessage),
+	.mr(.r3, .r27),
+	.bl(closeWindow),
+
+	// return
+	.li(.r0, 1),
+	.stw(.r0, .r23, 0),
+	.li(.r3, 0),
+	.lmw(.r23, .sp, 0x1c),
+	.lwz(.r0, .sp, 0x44),
+	.mtlr(.r0),
+	.addi(.sp, .sp, 0x40),
+	.blr,
+
+])
+// set used capsule strings in start.dol string table by replacing unused string
+getStringSafelyWithID(id: 0xe2c3).duplicateWithString("[16]'s ability changed from [1a][New Line]to [1b]![Dialogue End]").replace()
+getStringSafelyWithID(id: 0xe2c4).duplicateWithString("The ability could not be changed.[Dialogue End]").replace()
+
+let ac = XGItem(index: 55)
+ac.name.duplicateWithString("Ability Capsule").replace()
+ac.descriptionString.duplicateWithString("Switches a[New Line]Pokémon's ability.").replace()
+ac.holdItemID = 0
+ac.bagSlot = .items
+ac.canBeHeld = true
+ac.couponPrice = 500
+ac.price = 2000
+ac.friendshipEffects = [0,0,0]
+ac.inBattleUseID = 0
+ac.parameter = 0
+ac.function1 = UInt32(capsuleFuncStart) + 0x80000000
+ac.function2 = ac.function1
+ac.save()
 
 //// remove white smoke ability
 //XGAssembly.replaceASM(startOffset: 0x222170 - kDolToRAMOffsetDifference, newASM: [

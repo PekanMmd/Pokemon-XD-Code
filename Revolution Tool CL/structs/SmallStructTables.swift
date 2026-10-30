@@ -38,7 +38,7 @@ let pokemonBodiesStruct = GoDStruct(name: "Pokemon Bodies", format: [
 	.array(name: "Unknowns", description: "", property:
 		.byte(name: "", description: "", type: .uintHex), count: 4)
 ])
-let pokemonBodiesTable = CommonStructTable(file: .indexAndFsysName(region == .JP ? 5 : 22, "common"), properties: pokemonBodiesStruct) { (index, entry) -> String? in
+let pokemonBodiesTable = CommonStructTable(file: .indexAndFsysName(region == .JP ? 4 : 21, "common"), properties: pokemonBodiesStruct) { (index, entry) -> String? in
 	if let species: Int = entry.get("Species") {
 		return XGPokemon.index(species).name.unformattedString
 	}

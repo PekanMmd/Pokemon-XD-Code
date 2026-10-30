@@ -24,6 +24,9 @@ enum XGFileTypes: Int, Codable, CaseIterable {
 	case rel  = 0x1c // relocation table
 	case pkx  = 0x1e // character battle model (same as dat with additional header information)
 	case wzx  = 0x20 // move animation
+	
+	case gpd  = 0x24
+	case drel = 0x26
 	case isd  = 0x28 // audio file header
 	case ish  = 0x2a // audio file
 	case thh  = 0x2c // thp media header
@@ -94,6 +97,8 @@ enum XGFileTypes: Int, Codable, CaseIterable {
 		case .dats: return ".dats"
 		case .gtx : return ".gtx"
 		case .gpt1: return ".gpt1"
+		case .gpd: return ".gpd"
+		case .drel: return ".drel"
 		case .cam : return ".cam"
 		case .rel : return ".rel"
 		case .pkx : return ".pkx"
@@ -149,6 +154,8 @@ enum XGFileTypes: Int, Codable, CaseIterable {
 		case .dats: return "Models with numbered variants such as the PokeSnack wheel which can have between 0 and 10 visible slices. Usually contained within `.rdat` models and modified via scripts."
 		case .gtx : return "Image files used for textures. There are many different types of formats for these files which have different levels of colour detail and compression. `\(toolName)` can automatically convert these to/from `.png` files. Note: Some texture formats have limited palette sizes, e.g. C8 textures can only use up to 256 unique colours. When replacing textures make sure you may want to double check the format to see if you need to limit the colours in your image or change the textures format to one without a limit."
 		case .gpt1: return "Files containing particle data. These currently haven't been reverse engineered."
+		case .gpd: return "Files containing some particle data?"
+		case .drel: return "A debug version of rel files?"
 		case .cam : return "Contains data used to control the in game camera. Used for special camera movements like sweeping through a new area the first time the player sees it."
 		case .rel : return "Relocatable modules. Contain game code and data like `.dol` files but are linked dynamically at run time. Contains a lot of important data tables like pokemon stats, move stats, overworld item boxes, game text, etc. http://wiki.tockdom.com/wiki/REL_(File_Format) https://www.metroid2002.com/retromodding/wiki/REL_(File_Format)"
 		case .pkx : return "Contains a `.dat` model as well as some extra header information needed for the models to be used in battles. The header contains info such as which parameters to use for the filter when loading the model as a shiny as well as which animations in the model should be used for certain situations like contact moves if it's a pokemon or throwing a pokeball if it's a trainer. `\(toolName)` can automatically extract the `.dat` model contained in the `.pkx` file but the blender plugin for `.dat` models also supports importing `.pkx` models directly. https://github.com/StarsMmd/Blender-Addon-Gamecube-Models"

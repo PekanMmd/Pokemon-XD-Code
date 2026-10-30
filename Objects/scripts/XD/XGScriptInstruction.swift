@@ -133,6 +133,10 @@ class XGScriptInstruction: NSObject {
 		self.raw1 = bytes
 		self.raw2 = 0
 		
+		if self.opCode == .loadNonCopyableVariable {
+			self.parameter = (bytes & 0xFFFF).int16
+		}
+		
 		if self.opCode == .loadImmediate {
 			self.constant = XDSConstant(type: self.subOpCode, rawValue: next)
 			

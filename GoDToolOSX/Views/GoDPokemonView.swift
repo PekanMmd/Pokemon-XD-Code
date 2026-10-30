@@ -90,7 +90,7 @@ class GoDPokemonView: NSImageView {
 			move.select(pokemon.shadowMoves[move.tag])
 		}
 		
-		self.ivs.integerValue = pokemon.IVs
+		self.ivs.integerValue = pokemon.IVs[0]
 		for i in 0 ..< 6 {
 			self.evs[i].integerValue = pokemon.EVs[i]
 		}
@@ -456,7 +456,7 @@ class GoDPokemonView: NSImageView {
 	}
 	
 	@objc func setIVs(sender: NSTextField) {
-		self.delegate.pokemon[self.index].IVs = sender.integerValue
+		self.delegate.pokemon[self.index].IVs = [Int](repeating: sender.integerValue, count: 6)
 	}
 	
 	@objc func setHappiness(sender: NSTextField) {

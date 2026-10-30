@@ -1380,82 +1380,82 @@ class XGPatcher {
 	}
 	
 	static func pressButtonCombinationToGoToPC(_ buttonCombination: [ControllerButtons]) {
-		guard game == .Colosseum else {
-			printg("Patch not implemented for this game:", game.name)
-			return
-		}
 		guard !buttonCombination.isEmpty, let freeSpace = XGAssembly.ASMfreeSpaceRAMPointer() else {
 			return
 		}
-		let buttonMask = buttonCombination.map(\.rawValue).reduce(0, |)
+		let buttonMask = buttonCombination.mask
 		
-		let processEventsInjectionOffset: Int = {
-			switch region {
-			case .US: return 0x8012eda8
-			case .EU: return 0x80132fd4
-			case .JP: return 0x8012c4e4
-			default: return -1
-			}
-		}()
-		let runScriptAddress: Int = {
-			switch region {
-			case .US: return 0x8012bad0
-			case .EU: return 0x8012fcfc
-			case .JP: return 0x8012920c
-			default: return -1
-			}
-		}()
-		let gsGetInput: Int = {
-			switch region {
-			case .US: return 0x800f7bc4
-			case .EU: return 0x800fb244
-			case .JP: return 0x800f588c
-			default: return -1
-			}
-		}()
-		let getCurrentRoomID: Int = {
-			switch region {
-			case .US: return 0x800ff56c
-			case .EU: return 0x80102a80
-			case .JP: return 0x800fcf5c
-			default: return -1
-			}
-		}()
-		let asm: ASM = [
-			.bl(gsGetInput),
-			.mr(.r31, .r3),
-			.cmpwi(.r3, buttonMask),
-			.bne_f(0, 8),
-			.b(freeSpace),
-			.rlwinm_(.r0, .r31, 0, 19, 21),
-		]
-		XGAssembly.replaceRamASM(RAMOffset: processEventsInjectionOffset, newASM: asm)
-
-		let lastWarpPointAddress: UInt32 = {
-			switch region {
-			case .US: return 0x80408378
-			case .EU: return 0x804557f8
-			case .JP: return 0x803f4A38
-			default: return 0x0
-			}
-		}()
-		
-		let loadLastWarpPointInstructions = XGASM.loadImmediateShifted32bit(register: .r5, value: lastWarpPointAddress)
-		let asm2: ASM = [
-			.bl(getCurrentRoomID),
-			.mr(.r4, .r3),
-			// get most recent warp point
-			loadLastWarpPointInstructions.0,
-			loadLastWarpPointInstructions.1,
-			.lwz(.r5, .r5, 0xc),
-			.li(.r6, 0),
-			.li(.r7, 0),
-			.lis(.r3, 0x596),
-			.addi(.r3, .r3, 13),
-			.bl(runScriptAddress),
-			.b(processEventsInjectionOffset + 0x14)
-		]
-		XGAssembly.replaceRamASM(RAMOffset: freeSpace, newASM: asm2)
+		if game == .Colosseum {
+			let processEventsInjectionOffset: Int = {
+				switch region {
+				case .US: return 0x8012eda8
+				case .EU: return 0x80132fd4
+				case .JP: return 0x8012c4e4
+				default: return -1
+				}
+			}()
+			let runScriptAddress: Int = {
+				switch region {
+				case .US: return 0x8012bad0
+				case .EU: return 0x8012fcfc
+				case .JP: return 0x8012920c
+				default: return -1
+				}
+			}()
+			let gsGetInput: Int = {
+				switch region {
+				case .US: return 0x800f7bc4
+				case .EU: return 0x800fb244
+				case .JP: return 0x800f588c
+				default: return -1
+				}
+			}()
+			let getCurrentRoomID: Int = {
+				switch region {
+				case .US: return 0x800ff56c
+				case .EU: return 0x80102a80
+				case .JP: return 0x800fcf5c
+				default: return -1
+				}
+			}()
+			let asm: ASM = [
+				.bl(gsGetInput),
+				.mr(.r31, .r3),
+				.cmpwi(.r3, buttonMask),
+				.bne_f(0, 8),
+				.b(freeSpace),
+				.rlwinm_(.r0, .r31, 0, 19, 21),
+			]
+			XGAssembly.replaceRamASM(RAMOffset: processEventsInjectionOffset, newASM: asm)
+			
+			let lastWarpPointAddress: UInt32 = {
+				switch region {
+				case .US: return 0x80408378
+				case .EU: return 0x804557f8
+				case .JP: return 0x803f4A38
+				default: return 0x0
+				}
+			}()
+			
+			let loadLastWarpPointInstructions = XGASM.loadImmediateShifted32bit(register: .r5, value: lastWarpPointAddress)
+			let asm2: ASM = [
+				.bl(getCurrentRoomID),
+				.mr(.r4, .r3),
+				// get most recent warp point
+				loadLastWarpPointInstructions.0,
+				loadLastWarpPointInstructions.1,
+				.lwz(.r5, .r5, 0xc),
+				.li(.r6, 0),
+				.li(.r7, 0),
+				.lis(.r3, 0x596),
+				.addi(.r3, .r3, 13),
+				.bl(runScriptAddress),
+				.b(processEventsInjectionOffset + 0x14)
+			]
+			XGAssembly.replaceRamASM(RAMOffset: freeSpace, newASM: asm2)
+		} else {
+			
+		}
 	}
 	
 	static func removeShinyLocks() {
@@ -1525,13 +1525,19 @@ class XGPatcher {
 			.mr(.r0, .r3)
 		])
 
-		// skip battle participation check
+		// full exp if participated in battle, 50% if not
 		let expParticipationRAMOffset = 0x80212dec
+		let endOfExpShareCheckRAMOffset = 0x80212e0c
 		XGAssembly.replaceRamASM(RAMOffset: expParticipationRAMOffset, newASM: [
-			.nop
+			.lwz(.r18, .sp, 0xC),
+			.beq_l("end"), // result of check if pokemon battled the knocked out foe
+			.li(.r0, 2),
+			.divwu(.r18, .r18, .r0),
+			.label("end"),
+			.b(endOfExpShareCheckRAMOffset) // Skip exp share modifier check
 		])
 
-		// skip exp gain messages
+//		// skip exp gain messages
 		let expGainRAMOffset = 0x80212f6c
 		XGAssembly.replaceRamASM(RAMOffset: expGainRAMOffset, newASM: [
 			.nop,
@@ -1596,22 +1602,5 @@ class XGPatcher {
 	
 	
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 

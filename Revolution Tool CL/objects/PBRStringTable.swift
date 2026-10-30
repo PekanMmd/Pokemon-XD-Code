@@ -370,11 +370,16 @@ enum XGStringTableLanguages: String, CaseIterable, Codable {
 		case .french:
 			return 0x46524652
 		case .german:
-			return 0x53505350
+			// "GRGR". Verified against the retail PAL disc: mes_common_g,
+			// which holds the German strings (BISASAM, H2O-Absorber), stores
+			// this code at +0x0C, and mes_common_s stores "SPSP". The two
+			// were swapped here.
+			return 0x47524752
 		case .italian:
 			return 0x49544954
 		case .spanish:
-			return 0x47524752
+			// "SPSP" — see .german above.
+			return 0x53505350
 		}
 	}
 

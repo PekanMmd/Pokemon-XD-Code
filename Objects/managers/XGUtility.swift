@@ -269,21 +269,24 @@ class XGUtility {
 							XDSScriptCompiler.setFlags(disassemble: false, decompile: false, updateStrings: true, increaseMSG: true)
 							XDSScriptCompiler.baseStringID = 1000
 							if file.fileName.replacingOccurrences(of: file.fileExtension, with: "") == XGFiles.common_rel.fileName {
-								if XGFiles.common_rel.exists, let newScript = XDSScriptCompiler.compile(file.text) {
+								if XGFiles.common_rel.exists, let newScript = XDSScriptCompiler.compile(file.text, forCommonScript: true) {
 									let start = CommonIndexes.Script.startOffset
 									var length = CommonIndexes.Script.length
 									if newScript.length > length && XGSettings.current.increaseFileSizes {
 										common.expandSymbolWithIndex(CommonIndexes.Script.index, by: newScript.length - length)
 										length = CommonIndexes.Script.length
+									}
+									
+									if newScript.length <= length {
+										if let rel = XGFiles.common_rel.data {
+											if newScript.length < length {
+												newScript.appendData(.init(length: length - newScript.length))
+											}
+											rel.replaceData(data: newScript, atOffset: start)
+											rel.save()
+										}
 									} else {
 										printg("Warning: couldn't import new script for \(XGFiles.common_rel.path) because the new script is too large.")
-									}
-									if newScript.length <= length, let rel = XGFiles.common_rel.data {
-										if newScript.length < length {
-											newScript.appendData(.init(length: length - newScript.length))
-										}
-										rel.replaceData(data: newScript, atOffset: start)
-										rel.save()
 									}
 								} else {
 									printg("XDS Compilation Error:\n" + XDSScriptCompiler.error)

@@ -123,6 +123,8 @@ var ScriptBuiltInFunctions : [Int : (name: String, parameterTypes: [CMSMacroType
 	112: (name: "modelGetResourceID", parameterTypes: [.fileIdentifier], returnType: .resourceID, hint: "model id"),
 
 	119: (name: "playerReceiveItem", parameterTypes: [.item, .integer], returnType: .battleResult, hint: "item id, quantity"),
+	
+	123: (name: "playerCountPartyPokemon", parameterTypes: nil, returnType: .integer, hint: "item id, quantity"),
 
 	128: (name: "mapSetReturnMap", parameterTypes: [.room, .room, .integer], returnType: nil, hint: "current map id, previous map id, warp point index"),
 

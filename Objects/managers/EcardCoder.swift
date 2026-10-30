@@ -46,7 +46,7 @@ enum EcardTableSections {
 	}
 }
 
-// The colosseum ROM contains 21 ereader cards carde_menu.fsys. These cards seem to gacve been
+// The colosseum ROM contains 21 ereader cards carde_menu.fsys. These cards seem to have been
 // programmatically generated for the purpose of testing the ereader functionality.
 // It's very unlikely they were ever planned for any kind of release. The format of these cards
 // is a tiny bit different from the officially released cards which means the logic for decoding them
@@ -140,7 +140,7 @@ enum EcardFields: Int {
 		case .MetaDataUnknown3: return (4,1,1,6, .MetaData)
 		case .MetaDataUnknown4: return (4,1,1,7, .MetaData)
 		case .MetaDataUnknown5: return (8,1,1,8, .MetaData)
-		case .MetaDataCardName: return (192,24,1,10, .MetaData)
+		case .MetaDataCardName: return (160,24,1,10, .MetaData)
 		case .MetaDataPackID: return (3,1,1,36, .MetaData)
 		case .MetaDataUnknown7: return (3,1,1,37, .MetaData)
 		case .MetaDataCardIndex: return (3,1,1,38, .MetaData)
@@ -357,6 +357,7 @@ class EcardCoder {
 				.MetaDataBonusTrainer2Text3,
 				.MetaDataBonusTrainer3Text1,
 				.MetaDataBonusTrainer3Text2,
+				.MetaDataBonusTrainer3Text3,
 				.MetaDataBonusTrainer3Text3
 			])
 		}

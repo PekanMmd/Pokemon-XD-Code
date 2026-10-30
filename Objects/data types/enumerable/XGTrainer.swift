@@ -67,8 +67,8 @@ final class XGTrainer: NSObject, Codable {
 				
 			} else if str.range(of: "Tutor") != nil {
 				
-				str = str.replacingOccurrences(of: "p", with: " Player Team")
-				str = str.replacingOccurrences(of: "e", with: " Enemy Team")
+				str = str.replacingOccurrences(of: "e", with: "Enemy Team")
+				str = str.replacingOccurrences(of: "p", with: "Player Team")
 				str = str.replacingOccurrences(of: "Tutor", with: "Tutor Sim ")
 				
 			} else if sub1 == "N" {
@@ -185,8 +185,8 @@ final class XGTrainer: NSObject, Codable {
 			for p in mons {
 				if p.isSet {
 					var IVs = "IVs: |"
-					for _ in 1 ... 6 {
-						IVs += p.IVs.zeroExtendedString(2) + "|"
+					for iv in p.IVs {
+						IVs += iv.zeroExtendedString(2) + "|"
 					}
 					string += IVs.spaceToLength(pokemonLength)
 				}

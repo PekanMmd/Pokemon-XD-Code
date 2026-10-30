@@ -124,7 +124,7 @@ class XDSScriptCompiler: NSObject {
 			stringTable = scriptFile?.folder.files.first(where: {$0.fileType == .msg})?.stringTable
 		}
 		
-		if let data = compile(text) {
+		if let data = compile(text, forCommonScript: file == .common_rel) {
 			
 			if createBackup {
 				if let olddata = file.data {
@@ -139,8 +139,6 @@ class XDSScriptCompiler: NSObject {
 				if data.length > length && XGSettings.current.increaseFileSizes {
 					common.expandSymbolWithIndex(CommonIndexes.Script.index, by: data.length - length)
 					length = CommonIndexes.Script.length
-				} else {
-					printg("Warning: couldn't import new script for \(XGFiles.common_rel.path) because the new script is too large.")
 				}
 
 				if data.length <= length {
@@ -230,7 +228,7 @@ class XDSScriptCompiler: NSObject {
 		
 	}
 	
-	class func compile(_ script: String) -> XGMutableData? {
+	class func compile(_ script: String, forCommonScript: Bool) -> XGMutableData? {
 		
 		giris  = (names: [XDSVariable](), values: [GIRI]())
 		gvars  = (names: [XDSVariable](), values: [XDSConstant]())
@@ -281,18 +279,26 @@ class XDSScriptCompiler: NSObject {
 		locations = getLocations(expressions)
 		
 		let ftbl = getFTBL(expressions)
-		for function in ftbl {
-			scriptFunctions[function.name.substring(from: 1, to: function.name.length)] = 0x100_0000 + function.index
-		}
-		if !fileDecodingMode {
-			if let target = targetFile, target != .common_rel {
+		
+		if !forCommonScript {
+			for function in ftbl {
+				scriptFunctions[function.name.substring(from: 1, to: function.name.length)] = 0x100_0000 + function.index
+			}
+			
+			if !fileDecodingMode {
 				let ftbl = XGFiles.common_rel.scriptData.ftbl
 				for function in ftbl {
 					scriptFunctions["Common." + function.name] = 0x596_0000 + function.index
 				}
 			}
+		} else {
+			for function in ftbl {
+				for prefixString in ["Common.", ""] {
+					scriptFunctions[prefixString + function.name.substring(from: 1, to: function.name.length)] = 0x596_0000 + function.index
+				}
+			}
 		}
-
+		
 		if let code = getCODE(stack, gvar: gvars.names, arry: arrys.names, giri: giris.names, scriptFunctions: scriptFunctions) {
 			
 			var data = XDSCode()

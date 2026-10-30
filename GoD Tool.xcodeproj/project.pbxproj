@@ -5220,8 +5220,6 @@
 		D978D0842AD5B88C0065FFA7 /* EmbedBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = D978D0802AD5B8830065FFA7 /* EmbedBuilder.swift */; };
 		D978D0852AD5B88C0065FFA7 /* EmbedBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = D978D0802AD5B8830065FFA7 /* EmbedBuilder.swift */; };
 		D978D0862AD609930065FFA7 /* Discord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C0D8B962713607D00BC7D7F /* Discord.swift */; };
-		D978D0872AD765B90065FFA7 /* DiscordPlaysOrre.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CE3498B2710D34700B803FD /* DiscordPlaysOrre.swift */; };
-		D978D0882AD765C00065FFA7 /* DiscordPlaysOrre.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CE3498B2710D34700B803FD /* DiscordPlaysOrre.swift */; };
 		D98323A928F43FB10062F0A0 /* DiscordBot.swift in Sources */ = {isa = PBXBuildFile; fileRef = D98323A828F43FB10062F0A0 /* DiscordBot.swift */; };
 		D98323AA28F43FB10062F0A0 /* DiscordBot.swift in Sources */ = {isa = PBXBuildFile; fileRef = D98323A828F43FB10062F0A0 /* DiscordBot.swift */; };
 		D98323AB28F43FB10062F0A0 /* DiscordBot.swift in Sources */ = {isa = PBXBuildFile; fileRef = D98323A828F43FB10062F0A0 /* DiscordBot.swift */; };
@@ -11645,6 +11643,8 @@
 			dependencies = (
 			);
 			name = "Revolution Tool CL";
+			packageProductDependencies = (
+			);
 			productName = "Revolution Tool";
 			productReference = B24A501C21D10D93009C707C /* Revolution Tool CL */;
 			productType = "com.apple.product-type.tool";
@@ -15899,7 +15899,6 @@
 				D978CE882AB3867C0065FFA7 /* LZ77.Inflator.swift in Sources */,
 				D978CF722AB3867D0065FFA7 /* PNG.TimeModified.swift in Sources */,
 				B20EEEA821EF799C00E87D01 /* GoDTableViewDelegate.swift in Sources */,
-				D978D0872AD765B90065FFA7 /* DiscordPlaysOrre.swift in Sources */,
 				D978CF4E2AB3867D0065FFA7 /* PNG.Transparency.swift in Sources */,
 				B20EEA6421E9214D00E87D01 /* PBRScriptClassData.swift in Sources */,
 				B20EEA6621E9214D00E87D01 /* PBRStringTable.swift in Sources */,
@@ -16177,7 +16176,6 @@
 				1CEC205D26EA9FA200A886E9 /* XXH3-Bit64.swift in Sources */,
 				B24A50FA21D2C6D8009C707C /* PBRMoveTypes.swift in Sources */,
 				B24A507C21D126BB009C707C /* XGPNGBlock.swift in Sources */,
-				D978D0882AD765C00065FFA7 /* DiscordPlaysOrre.swift in Sources */,
 				D978CF942AB3867D0065FFA7 /* PNG.ColorRendering.swift in Sources */,
 				1CE1A77C2326AA0D005141D8 /* XGSettings.swift in Sources */,
 				D978D0252AB388530065FFA7 /* Base64.Digits.swift in Sources */,
@@ -17357,7 +17355,7 @@
 				);
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				OTHER_SWIFT_FLAGS = "-DGAME_PBR -DENV_OSX";
@@ -17394,7 +17392,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				OTHER_SWIFT_FLAGS = "-DGAME_PBR -DENV_OSX";
@@ -17448,7 +17446,7 @@
 					"$(PROJECT_DIR)/tools/Windows/nedclib",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				MARKETING_VERSION = 2.11.0;
+				MARKETING_VERSION = 2.13.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				OTHER_SWIFT_FLAGS = "-DENV_OSX -DGAME_COLO -DGUI";
 				PRODUCT_BUNDLE_IDENTIFIER = "Stars.Colosseum-Tool";
@@ -17501,7 +17499,7 @@
 					"$(PROJECT_DIR)/tools/Windows/nedclib",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				MARKETING_VERSION = 2.11.0;
+				MARKETING_VERSION = 2.13.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_SWIFT_FLAGS = "-DENV_OSX -DGAME_COLO -DGUI";
 				PRODUCT_BUNDLE_IDENTIFIER = "Stars.Colosseum-Tool";
@@ -17552,8 +17550,8 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				MARKETING_VERSION = 2.11.0;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 2.13.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				OTHER_SWIFT_FLAGS = "-DENV_OSX -DGAME_PBR -DGUI";
 				PRODUCT_BUNDLE_IDENTIFIER = "Stars.PBR-Tool";
@@ -17600,8 +17598,8 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				MARKETING_VERSION = 2.11.0;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 2.13.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_SWIFT_FLAGS = "-DENV_OSX -DGAME_PBR -DGUI";
 				PRODUCT_BUNDLE_IDENTIFIER = "Stars.PBR-Tool";
@@ -17644,7 +17642,7 @@
 				);
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				OTHER_SWIFT_FLAGS = "-DENV_OSX -DGAME_PBR";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -17683,7 +17681,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				MACOSX_DEPLOYMENT_TARGET = 11.0;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_SWIFT_FLAGS = "-DENV_OSX -DGAME_PBR";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -18017,7 +18015,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				MARKETING_VERSION = 2.11.0;
+				MARKETING_VERSION = 2.13.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_SWIFT_FLAGS = "-DENV_OSX -DGAME_XD -DGUI";
@@ -18077,7 +18075,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				MARKETING_VERSION = 2.11.0;
+				MARKETING_VERSION = 2.13.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_SWIFT_FLAGS = "-DENV_OSX -DGAME_XD -DGUI";
 				PRODUCT_BUNDLE_IDENTIFIER = Stars.GoDToolOSX;

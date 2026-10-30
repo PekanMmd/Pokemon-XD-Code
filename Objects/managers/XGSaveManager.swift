@@ -178,6 +178,10 @@ class XGSave {
 			SaveFilePokemonStructTable(file: data.file, storage: .pcBox(index: index))
 		}
 	}
+	
+	func battleModeRegisteredPartyPokemonTable() -> SaveFilePokemonStructTable {
+		return SaveFilePokemonStructTable(file: data.file, storage: .battleModeRegistered)
+	}
 
 	#if GAME_XD
 	func purifyChamberxPokemonTables() -> [SaveFilePokemonStructTable] {

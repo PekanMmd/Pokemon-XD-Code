@@ -105,6 +105,7 @@ var commonStructTablesList: [GoDStructTableFormattable] {
 		battleCDsTable,
 		battleLayoutsTable,
 		itemsTable,
+		validItemsTable,
 		flagsTable,
 		tutorMovesTable,
 		mirorBDataTable,
@@ -182,6 +183,7 @@ var saveFileStructList: [GoDStructTableFormattable] {
 		if let saveData = XGSaveManager(file: file, saveType: .decryptedSaveSlot).latestSaveSlot {
 			tables.append(saveData.partyPokemonTable())
 			tables += saveData.pcBoxPokemonTables()
+			tables.append(saveData.battleModeRegisteredPartyPokemonTable())
 			#if GAME_XD
 			tables += saveData.purifyChamberxPokemonTables()
 			#endif

@@ -181,7 +181,7 @@ enum XGFileTypes: Int, CaseIterable {
 		case .ups: return """
 			A patch format which is used to edit the data in a predetermined file. It's useful for distributing ROM hacks as you don't need to distribute any copy righted data. The patching program takes the original game and the modded game and calculates the difference between them. The player can apply the patch file to their own copy of the original game to apply the same differences to it and as a result recreate the mod.
 			To apply a ups patch to a file you can use this website: https://www.marcrobledo.com/RomPatcher.js/
-			Or you can use this program on windows: https://www.romhacking.net/utilities/606/
+			Or you can use this program on windows:  https://www.gamebrew.org/wiki/NUPS
 			"""
 		case .arc, .narc: return """
 			An archive format containing multiple files a bit like a .zip file.

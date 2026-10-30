@@ -117,7 +117,7 @@ extension XGEnumerable {
 	static func encodeData() {
 		let folder = encodedDataFolder()
 		folder.createDirectory()
-		
+		printg("Encoding \(className) to:", folder.path)
 		encodableValues.forEachIndexed() { (index, value) in
 			let file = XGFiles.nameAndFolder(String(format: "%03d", index) + XGFileTypes.json.fileExtension, folder)
 			value.writeJSON(to: file)

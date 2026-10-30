@@ -9,7 +9,7 @@ import Foundation
 
 class SaveFilePokemonStructTable: GoDStructTableFormattable {
 	enum PokemonStorage {
-		case party, pcBox(index: Int)
+		case party, pcBox(index: Int), battleModeRegistered
 		#if GAME_XD
 		case purifyChamber(index: Int)
 		#endif
@@ -28,6 +28,10 @@ class SaveFilePokemonStructTable: GoDStructTableFormattable {
 			return { (_) -> Int in
 				return kSaveFilePCBoxesStartOffset + kSizeOfBoxHeader + (index * ((pokemonStruct.length * kNumberOfPokemonPerPCBox) + kSizeOfBoxHeader))
 			}
+		case .battleModeRegistered:
+			return { (_) -> Int in
+				return kSaveFileRegisteredPokemonStartOffset
+			}
 		#if GAME_XD
 		case .purifyChamber(let index):
 			return { (_) -> Int in
@@ -40,6 +44,7 @@ class SaveFilePokemonStructTable: GoDStructTableFormattable {
 		switch storage {
 		case .party: return {(XGFiles) -> Int in return kNumberOfPokemonPerParty }
 		case .pcBox: return {(XGFiles) -> Int in return kNumberOfPokemonPerPCBox }
+		case .battleModeRegistered: return {(XGFiles) -> Int in return kNumberOfPokemonPerParty }
 		#if GAME_XD
 		case .purifyChamber: return {(XGFiles) -> Int in return kNumberOfPurifyChamberPokemon }
 		#endif
@@ -61,6 +66,7 @@ class SaveFilePokemonStructTable: GoDStructTableFormattable {
 			switch storage {
 			case .party: return "Party Pokemon \(index)"
 			case .pcBox(let boxIndex): return "PC Box \(boxIndex + 1) Pokemon \(index)"
+			case .battleModeRegistered: return "Battle Mode Registered Party Pokemon \(index)"
 			#if GAME_XD
 			case .purifyChamber(let setIndex): return "Purify Chamber Set \(setIndex + 1) Pokemon \(index)"
 			#endif
@@ -71,6 +77,7 @@ class SaveFilePokemonStructTable: GoDStructTableFormattable {
 		switch storage {
 		case .party: structName = "Party Pokemon"
 		case .pcBox(let index): structName = "PC Box \(index + 1) Pokemon"
+		case .battleModeRegistered: structName = "Battle Mode Registered Party"
 		#if GAME_XD
 		case .purifyChamber(let setIndex): structName = "Purify Chamber Set \(setIndex + 1) Pokemon"
 		#endif

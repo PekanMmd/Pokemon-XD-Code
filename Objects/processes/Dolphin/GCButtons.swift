@@ -22,3 +22,9 @@ enum ControllerButtons: Int, Codable {
 	case Y       = 0x800
 	case START   = 0x1000
 }
+
+extension [ControllerButtons] {
+	var mask: Int {
+		self.map(\.rawValue).reduce(0, +)
+	}
+}

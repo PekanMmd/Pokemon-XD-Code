@@ -10,12 +10,12 @@ import Foundation
 #if GAME_XD
 let characterModelStruct = GoDStruct(name: "Character Model", format: [
 	.bitMask(name: "Flags", description: "", length: .char, values: [
-		(name: "Talking Sound Effect Type", type: .bool, numberOfBits: 6, firstBitIndexLittleEndian: 2, mod: nil, div: nil, scale: nil),
-		(name: "Should Check Collisions Flag", type: .bool, numberOfBits: 5, firstBitIndexLittleEndian: 1, mod: nil, div: nil, scale: nil),
-		(name: "Unknown Flag 3", type: .bool, numberOfBits: 4, firstBitIndexLittleEndian: 1, mod: nil, div: nil, scale: nil),
+		(name: "Talking Sound Effect Type", type: .bool, numberOfBits: 2, firstBitIndexLittleEndian: 6, mod: nil, div: nil, scale: nil),
+		(name: "Should Check Collisions Flag", type: .bool, numberOfBits: 1, firstBitIndexLittleEndian: 5, mod: nil, div: nil, scale: nil),
+		(name: "Unknown Flag 3", type: .bool, numberOfBits: 1, firstBitIndexLittleEndian: 4, mod: nil, div: nil, scale: nil),
 		(name: "Collision Type", type: .int, numberOfBits: 2, firstBitIndexLittleEndian: 2, mod: nil, div: nil, scale: nil),
 		(name: "Unknown Flag 5", type: .bool, numberOfBits: 1, firstBitIndexLittleEndian: 1, mod: nil, div: nil, scale: nil),
-		(name: "Unknown Flag 6", type: .bool, numberOfBits: 0, firstBitIndexLittleEndian: 1, mod: nil, div: nil, scale: nil),
+		(name: "Unknown Flag 6", type: .bool, numberOfBits: 1, firstBitIndexLittleEndian: 0, mod: nil, div: nil, scale: nil),
 	]),
 	.byte(name: "Neck Bone Id", description: "", type: .int),
 	.byte(name: "Chest Bone Id", description: "The id of the chest bone", type: .int),
@@ -33,12 +33,12 @@ let characterModelStruct = GoDStruct(name: "Character Model", format: [
 #else
 let characterModelStruct = GoDStruct(name: "Character Model", format: [
 	.bitMask(name: "Flags", description: "", length: .char, values: [
-		(name: "Talking Sound Effect Type", type: .bool, numberOfBits: 6, firstBitIndexLittleEndian: 2, mod: nil, div: nil, scale: nil),
-		(name: "Should Check Collisions Flag", type: .bool, numberOfBits: 5, firstBitIndexLittleEndian: 1, mod: nil, div: nil, scale: nil),
-		(name: "Unknown Flag 3", type: .bool, numberOfBits: 4, firstBitIndexLittleEndian: 1, mod: nil, div: nil, scale: nil),
+		(name: "Talking Sound Effect Type", type: .bool, numberOfBits: 2, firstBitIndexLittleEndian: 6, mod: nil, div: nil, scale: nil),
+		(name: "Should Check Collisions Flag", type: .bool, numberOfBits: 1, firstBitIndexLittleEndian: 5, mod: nil, div: nil, scale: nil),
+		(name: "Unknown Flag 3", type: .bool, numberOfBits: 1, firstBitIndexLittleEndian: 4, mod: nil, div: nil, scale: nil),
 		(name: "Collision Type", type: .int, numberOfBits: 2, firstBitIndexLittleEndian: 2, mod: nil, div: nil, scale: nil),
 		(name: "Unknown Flag 5", type: .bool, numberOfBits: 1, firstBitIndexLittleEndian: 1, mod: nil, div: nil, scale: nil),
-		(name: "Unknown Flag 6", type: .bool, numberOfBits: 0, firstBitIndexLittleEndian: 1, mod: nil, div: nil, scale: nil),
+		(name: "Unknown Flag 6", type: .bool, numberOfBits: 1, firstBitIndexLittleEndian: 0, mod: nil, div: nil, scale: nil),
 	]),
 	.byte(name: "Unknown 1", description: "", type: .uintHex),
 	.byte(name: "Unknown 2", description: "", type: .uintHex),

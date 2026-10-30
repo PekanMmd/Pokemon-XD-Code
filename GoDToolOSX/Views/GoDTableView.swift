@@ -82,10 +82,6 @@ class GoDTableView: NSView {
 		tableView.action = #selector(didClickCell)
 		tableView.headerView = nil
 
-		if #available(macOS 11.0.0, *) {
-			tableView.style = .plain
-		}
-
 		scrollView.scrollsDynamically = true
 		scrollView.documentView = tableView
 		scrollView.hasVerticalScroller = true
@@ -102,6 +98,7 @@ class GoDTableView: NSView {
 	func reloadData() {
 		tableView.reloadData()
 		selectedRow = -1
+		tableView.style = .plain
 	}
 	
 	func reload(index: Int) {

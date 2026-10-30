@@ -15,7 +15,6 @@ let kFSYSDetailsPointersListOffset  = 0x40
 let kFirstFileNamePointerOffset		= 0x44
 let kFirstFileOffset				= 0x48
 let kFirstFileDetailsPointerOffset	= 0x60
-let kFirstFileNameOffset			= 0x70
 
 let kSizeOfArchiveEntry				= game == .Colosseum ? 0x50 : 0x70
 

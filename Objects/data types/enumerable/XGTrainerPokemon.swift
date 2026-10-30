@@ -58,7 +58,7 @@ final class XGTrainerPokemon : NSObject, Codable {
 	var AIRole			= 0
 	var nature			= XGNatures.hardy
 	var gender			= XGGenders.male
-	var IVs				= 0x0 // All IVs will be the same. Not much point in varying them.
+	var IVs				= [0,0,0,0,0,0]
 	var EVs				= [0,0,0,0,0,0]
 	var moves			= [XGMoves](repeating: XGMoves.index(0), count: kNumberOfPokemonMoves)
 	
@@ -126,7 +126,7 @@ final class XGTrainerPokemon : NSObject, Codable {
 		let item		= data.get2BytesAtOffset(start + kPokemonItemOffset)
 		self.item		= .index(item)
 		self.AIRole 	= data.getByteAtOffset(start + kPokemonAIRoleOffset)
-		IVs				= data.getByteAtOffset(start + kFirstPokemonIVOffset)
+		self.IVs		= data.getByteStreamFromOffset(start + kFirstPokemonIVOffset, length: kNumberOfIVs)
 		
 		let pid = data.getByteAtOffset(start + kPokemonPIDOffset)
 		
@@ -218,8 +218,7 @@ final class XGTrainerPokemon : NSObject, Codable {
 		
 		data.replaceByteAtOffset(start + kPokemonPIDOffset, withByte: pid)
 		
-		let IVs = [Int](repeating: self.IVs, count: kNumberOfIVs)
-		data.replaceBytesFromOffset(start + kFirstPokemonIVOffset, withByteStream: IVs)
+		data.replaceBytesFromOffset(start + kFirstPokemonIVOffset, withByteStream: self.IVs)
 		
 		data.replaceBytesFromOffset(start + kFirstPokemonEVOffset, withByteStream: self.EVs)
 		
@@ -245,7 +244,7 @@ final class XGTrainerPokemon : NSObject, Codable {
 		item		= XGItems.index(0)
 		nature		= XGNatures.hardy
 		gender		= XGGenders.male
-		IVs			= 0
+		IVs			= [Int](repeating: 0, count: 6)
 		EVs			= [Int](repeating: 0, count: 6)
 		moves		= [XGMoves](repeating: XGMoves.index(0), count: kNumberOfPokemonMoves)
 		

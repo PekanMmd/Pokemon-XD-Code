@@ -223,7 +223,7 @@ var ScriptClassFunctions : [Int : [(name: String, index: Int, parameterCount: In
 		("moveToPositionVector", 37, 5, [.objectName("Camera"), .vector, .cameraType, .number, .number], .null, ""),
 		("moveToRotation", 38, 7, [.objectName("Camera"), .cameraType, .number, .number, .number, .number, .number], .null, ""),
 		("moveToRotationVector", 39, 5, [.objectName("Camera"), .vector, .cameraType, .number, .number], .null, ""),
-		("isCameraDoneMoving", 40, 2, [.objectName("Camera"), .number], .bool, ""),
+		("isCameraDoneMoving", 40, 2, [.objectName("Camera"), .bool], .bool, ""),
 		("setHeight", 41, 2, [.objectName("Camera"), .number], .null, ""),
 		("setDistance", 42, 2, [.objectName("Camera"), .number], .null, ""),
 		("setYRotation", 43, 2, [.objectName("Camera"), .number], .null, ""),
@@ -275,7 +275,7 @@ var ScriptClassFunctions : [Int : [(name: String, index: Int, parameterCount: In
 		("walkToPosition", 36, 5, [.objectName("Character"), .integer, .float, .float, .float], .null, "(speed, x, y, z)"), //# (int speed, int x, int y, int z)
 		("walkToPositionVector", 37, 3, [.objectName("Character"), .integer, .vector], .null, "(speed, vector<x, y, z>)"),
 		("walkToCharacter", 38, 4, [.objectName("Character"), .objectName("Character"), .float, .integer], .null, ""),
-		("awaitAnimation", 39, 2, [.objectName("Character"), .bool], .null, "(wait for completion?)"), // bool wait for completion
+		("awaitAnimation2", 39, 2, [.objectName("Character"), .bool], .null, "(wait for completion?)"), // bool wait for completion
 		("setCharacterFlags", 40, 2, [.objectName("Character"), .integerBitMask], .null, ""), //# (int flags)
 		("unsetCharacterFlags", 41, 2, [.objectName("Character"), .integerBitMask], .null, ""), //# (int flags)
 		("setHeadTiltTowardsPlayer", 42, 1, [.objectName("Character")], .null, ""),
@@ -585,7 +585,7 @@ var ScriptClassFunctions : [Int : [(name: String, index: Int, parameterCount: In
 		("returnToColosseumBattleMenu", 40, 2, [.objectName("Player"), .number], .bool, "the parameter is unused"),
 		("countNonFaintedPartyPokemon", 41, 1, [.objectName("Player")], .integer, ""),
 		("getFirstEmptyPartyPokemonIndex", 42, 1, [.objectName("Player")], .integerIndex, "returns -1 if full"), //# -1 if no invalid Pokemon
-		("countPartyPokemon", 43, 1, [.objectName("Player")], .integer, ""),
+		("countPartyPokemon2", 43, 1, [.objectName("Player")], .integer, ""),
 		("getPartyPokemonAtIndex", 44, 2, [.objectName("Player"), .integerIndex], .objectName("Pokemon"), ""), //# (int index)
 		("checkIfIsOTForPokemon", 45, 2, [.objectName("Player"), .objectName("Pokemon")], .bool, ""), //# (int index)
 		("changeFollower", 46, 2, [.objectName("Player"), .partyMember], .null, ""),

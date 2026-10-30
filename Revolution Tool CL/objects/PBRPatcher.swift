@@ -28,6 +28,7 @@ enum XGDolPatches: Int {
 	case add1PokemonEntry
 	case add10PokemonEntries
 	case add100PokemonEntries
+	case disableTeamPreview
 
 	var name: String {
 		switch self {
@@ -42,6 +43,7 @@ enum XGDolPatches: Int {
 		case .add1PokemonEntry: return "Add 1 extra pokemon slot to the game"
 		case .add10PokemonEntries: return "Add 10 extra pokemon slots to the game"
 		case .add100PokemonEntries: return "Add 100 extra pokemon slots to the game"
+		case .disableTeamPreview: return "Disable Team Preview for battles"
 		}
 	}
 
@@ -733,6 +735,29 @@ class XGPatcher {
 		printg("done")
 	}
 
+	static func disableTeamPreview() {
+		guard region == .EU else {
+			printg("This patch hasn't been implemented for \(region.name) yet")
+			return
+		}
+		
+		let teamPreviewRAMOffset1 = 0x8005B374
+		let teamPreviewRAMOffset2 = 0x8012D5F8
+		let teamPreviewRAMOffset3 = 0x8012D714
+		let teamPreviewRAMOffset4 = 0x80158A80
+		let getMSGWithIDRAMOffset = 0x802502f4
+		let questionMarkMSGID = 0xCAF
+
+		// Disable team preview PBR PAL
+		XGAssembly.replaceRamASM(RAMOffset: teamPreviewRAMOffset1, newASM: [.li(.r6, 0)])
+		XGAssembly.replaceRamASM(RAMOffset: teamPreviewRAMOffset2, newASM: [
+			.li(.r3, questionMarkMSGID),
+			.bl(getMSGWithIDRAMOffset)
+		])
+		XGAssembly.replaceRamASM(RAMOffset: teamPreviewRAMOffset3, newASM: [.li(.r3, 2)])
+		XGAssembly.replaceRamASM(RAMOffset: teamPreviewRAMOffset4, newASM: [.li(.r3, questionMarkMSGID)])
+	}
+	
 	class func applyPatch(_ patch: XGDolPatches) {
 		switch patch {
 		case .unlockSaveFileBoxes: XGPatcher.unlockSaveFile()
@@ -746,6 +771,7 @@ class XGPatcher {
 		case .add1PokemonEntry: XGPatcher.increasePokemonTotal(by: 1)
 		case .add10PokemonEntries: XGPatcher.increasePokemonTotal(by: 10)
 		case .add100PokemonEntries: XGPatcher.increasePokemonTotal(by: 100)
+		case .disableTeamPreview: XGPatcher.disableTeamPreview()
 		}
 	}
 }
